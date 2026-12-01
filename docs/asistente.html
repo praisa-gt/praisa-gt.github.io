@@ -459,6 +459,11 @@ body::before,body::after{display:block!important}
 </style>
 <style id="ajustes-alfa">
 /* 1 dic 2026: ajustes visuales de Alfa */
+.msg.bot .bwrap .bubble{background:var(--surface);border:1px solid var(--line);border-radius:6px 18px 18px 18px;padding:18px 22px!important;box-shadow:0 12px 30px -20px rgba(0,0,0,.35)}
+.msg.bot.err .bwrap .bubble{background:transparent;border:0;box-shadow:none;padding:5px 0 0!important}
+.msg.bot .bubble>p:first-child:not(:only-child){background:rgba(199,13,41,.07);border-left:3px solid var(--red);padding:10px 14px;border-radius:0 10px 10px 0}
+.msg.bot .bubble li>strong:first-child{color:var(--red)}
+.msg.bot .bubble li::marker{color:var(--red)}
 .msg.user .bubble{background:var(--surface2)!important;color:var(--text)!important;border:1px solid rgba(199,13,41,.28);box-shadow:none!important}
 .main.is-chat .composer-wrap::before{content:"";position:absolute;left:0;right:0;top:-40px;height:40px;background:linear-gradient(to bottom,rgba(0,0,0,0),var(--bg));pointer-events:none}
 .src-label{font-size:12px!important;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px!important}
