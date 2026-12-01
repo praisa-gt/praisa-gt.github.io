@@ -522,7 +522,9 @@ body::before,body::after{display:block!important}
       <button type="button" class="fb-type" data-v="mal" aria-pressed="true">👎 Algo falló</button>
       <button type="button" class="fb-type" data-v="idea" aria-pressed="false">💡 Idea</button>
     </div>
-    <label class="sr-only" for="fbText">Tu comentario</label>
+    <label class="sr-only" for="fbName">Tu nombre</label>
+      <input id="fbName" class="fb-text fb-name" maxlength="60" autocomplete="name" placeholder="Tu nombre" style="min-height:0;height:auto;padding:10px 12px;margin-bottom:8px">
+      <label class="sr-only" for="fbText">Tu comentario</label>
     <textarea id="fbText" class="fb-text" maxlength="800" placeholder="Escribe aquí tu comentario"></textarea>
     <label class="fb-ctx"><input id="fbCtx" type="checkbox" checked><span id="fbCtxLbl">Incluir la última consulta y respuesta para entender mejor el caso</span></label>
     <div class="fb-foot">
@@ -777,6 +779,7 @@ body::before,body::after{display:block!important}
   }
   function sendFeedback(valoracion, comentario, pregunta, respuesta) {
     var usuario = 'personal';
+    try { var nmEl = document.getElementById('fbName'); usuario = (nmEl && nmEl.value.trim()) || localStorage.getItem('praisa_ia_nombre') || 'personal'; if (usuario !== 'personal') localStorage.setItem('praisa_ia_nombre', usuario); } catch (e) {}
     return fetch(FEEDBACK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -796,6 +799,7 @@ body::before,body::after{display:block!important}
     $('fbCtx').checked = has; $('fbCtx').disabled = !has;
     $('fbCtxLbl').textContent = has ? 'Incluir la consulta y respuesta para entender mejor el caso' : 'Aún no hay una consulta para adjuntar';
     $('fbText').value = ''; $('fbStatus').textContent = ''; $('fbGo').disabled = false;
+    try { var nmSaved = localStorage.getItem('praisa_ia_nombre'); if (nmSaved && !$('fbName').value) $('fbName').value = nmSaved; } catch (e) {}
     setFbType('mal');
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
     $('fbText').focus();
@@ -803,6 +807,7 @@ body::before,body::after{display:block!important}
   function closeFeedback() { var d = $('fbDlg'); if (d.close) d.close(); else d.removeAttribute('open'); }
   function submitFeedback(e) {
     e.preventDefault();
+    if (!$('fbName').value.trim()) { $('fbStatus').textContent = 'Escribe tu nombre.'; $('fbName').focus(); return; }
     var txt = $('fbText').value.trim();
     if (!txt && fbType !== 'bien') { $('fbStatus').textContent = 'Escribe un comentario.'; $('fbText').focus(); return; }
     var useCtx = $('fbCtx').checked;
