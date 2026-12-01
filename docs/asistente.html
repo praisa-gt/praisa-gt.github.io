@@ -461,9 +461,19 @@ body::before,body::after{display:block!important}
 /* 1 dic 2026: ajustes visuales de Alfa */
 .msg.bot .bwrap .bubble{background:var(--surface);border:1px solid var(--line);border-radius:6px 18px 18px 18px;padding:18px 22px!important;box-shadow:0 12px 30px -20px rgba(0,0,0,.35)}
 .msg.bot.err .bwrap .bubble{background:transparent;border:0;box-shadow:none;padding:5px 0 0!important}
-.msg.bot .bubble>p:first-child:not(:only-child){background:rgba(199,13,41,.07);border-left:3px solid var(--red);padding:10px 14px;border-radius:0 10px 10px 0}
-.msg.bot .bubble li>strong:first-child{color:var(--red)}
 .msg.bot .bubble li::marker{color:var(--red)}
+.msg.bot .bubble.ficha{padding:0 0 18px!important;overflow:hidden}
+.msg.bot .bubble.ficha>*{margin-left:20px;margin-right:20px}
+.msg.bot .bubble.ficha>.ficha-head{margin:0 0 14px;padding:14px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ficha-sub{font-size:12px;color:var(--muted);letter-spacing:.02em}
+.ficha-tit{font-size:19px;font-weight:600;line-height:1.3;color:var(--text);margin-top:2px}
+.ficha-marca{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(199,13,41,.1);color:var(--red);white-space:nowrap;font-weight:600}
+.ficha table.kv tr.kv-head{display:none}
+.ficha table.kv td:first-child{color:var(--muted);background:var(--surface2);width:36%;font-weight:500}
+.msg.bot .bubble.ficha>p.ficha-nota{font-size:14px;line-height:1.6;color:var(--muted);border-top:1px solid var(--line);margin:16px 0 0;padding:12px 20px 0}
+.ficha-nota strong{color:var(--text)}
+.msg.bot .bubble.ficha>.src-label{border-top:1px solid var(--line);margin:16px 0 8px!important;padding:12px 20px 0}
+
 .msg.user .bubble{background:var(--surface2)!important;color:var(--text)!important;border:1px solid rgba(199,13,41,.28);box-shadow:none!important}
 .main.is-chat .composer-wrap::before{content:"";position:absolute;left:0;right:0;top:-40px;height:40px;background:linear-gradient(to bottom,rgba(0,0,0,0),var(--bg));pointer-events:none}
 .src-label{font-size:12px!important;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px!important}
@@ -866,8 +876,37 @@ body::before,body::after{display:block!important}
       list.parentNode.replaceChild(grid, list);
     });
   }
+  // 1 dic 2026: respuestas de producto con formato de ficha técnica.
+  function enhanceFicha(root) {
+    if (!root || !root.children) return;
+    var kids = Array.prototype.slice.call(root.children), head = null, meta = null;
+    for (var i = 0; i < kids.length - 1 && i < 4; i++) {
+      if (/^H[2-4]$/.test(kids[i].tagName) && kids[i + 1].tagName === 'P') {
+        var em = kids[i + 1].querySelector('em');
+        if (em && kids[i + 1].textContent.trim() === em.textContent.trim()) { head = kids[i]; meta = kids[i + 1]; break; }
+      }
+    }
+    if (!head) return;
+    root.classList.add('ficha');
+    var parts = meta.textContent.split('·').map(function (s) { return s.trim(); }).filter(Boolean);
+    var box = document.createElement('div'); box.className = 'ficha-head';
+    var tx = document.createElement('div');
+    var sub = document.createElement('div'); sub.className = 'ficha-sub'; sub.textContent = parts[0] || '';
+    var tit = document.createElement('div'); tit.className = 'ficha-tit'; tit.textContent = head.textContent.trim();
+    tx.appendChild(sub); tx.appendChild(tit); box.appendChild(tx);
+    if (parts.length > 1) { var mk = document.createElement('span'); mk.className = 'ficha-marca'; mk.textContent = parts[parts.length - 1]; box.appendChild(mk); }
+    root.removeChild(head); root.removeChild(meta); root.insertBefore(box, root.firstChild);
+    Array.prototype.forEach.call(root.querySelectorAll('table'), function (tb) {
+      var r0 = tb.querySelector('tr'); if (!r0 || r0.children.length !== 2) return;
+      tb.classList.add('kv'); if (r0.querySelector('th')) r0.classList.add('kv-head');
+    });
+    Array.prototype.forEach.call(root.children, function (p) {
+      if (p.tagName !== 'P') return;
+      var s = p.firstElementChild; if (s && s.tagName === 'STRONG' && /^a tomar en cuenta/i.test(s.textContent.trim())) p.classList.add('ficha-nota');
+    });
+  }
   var renderMarkdownBase = renderMarkdown;
-  renderMarkdown = function (text, parent) { renderMarkdownBase(text, parent); try { enhanceSources(parent); } catch (e) {} };
+  renderMarkdown = function (text, parent) { renderMarkdownBase(text, parent); try { enhanceFicha(parent); } catch (e) {} try { enhanceSources(parent); } catch (e) {} };
   function addBot(text, isErr, noFb) {
     showChat();
     var row = el('div', 'msg bot' + (isErr ? ' err' : ''));
