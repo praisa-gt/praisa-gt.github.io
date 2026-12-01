@@ -881,14 +881,15 @@ body::before,body::after{display:block!important}
     if (!root || !root.children) return;
     var kids = Array.prototype.slice.call(root.children), head = null, meta = null;
     for (var i = 0; i < kids.length - 1 && i < 4; i++) {
-      if (/^H[2-4]$/.test(kids[i].tagName) && kids[i + 1].tagName === 'P') {
-        var em = kids[i + 1].querySelector('em');
-        if (em && kids[i + 1].textContent.trim() === em.textContent.trim()) { head = kids[i]; meta = kids[i + 1]; break; }
+      var isHead = /^H[2-4]$/.test(kids[i].tagName) || (kids[i].tagName === 'P' && kids[i].classList.contains('h'));
+      if (isHead && kids[i + 1].tagName === 'P') {
+        var em = kids[i + 1].querySelector('em'), mt = kids[i + 1].textContent.trim();
+        if ((em && mt === em.textContent.trim()) || /^_[^_]+_$/.test(mt)) { head = kids[i]; meta = kids[i + 1]; break; }
       }
     }
     if (!head) return;
     root.classList.add('ficha');
-    var parts = meta.textContent.split('·').map(function (s) { return s.trim(); }).filter(Boolean);
+    var parts = meta.textContent.trim().replace(/^_|_$/g, '').split('·').map(function (s) { return s.trim(); }).filter(Boolean);
     var box = document.createElement('div'); box.className = 'ficha-head';
     var tx = document.createElement('div');
     var sub = document.createElement('div'); sub.className = 'ficha-sub'; sub.textContent = parts[0] || '';
