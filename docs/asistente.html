@@ -470,6 +470,20 @@ body::before,body::after{display:block!important}
 .ficha-marca{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(199,13,41,.1);color:var(--red);white-space:nowrap;font-weight:600}
 .ficha table.kv tr.kv-head{display:none}
 .msg.bot .bubble.ficha>.tw{width:auto!important;max-width:none!important}
+/* 1 dic 2026: tema claro sobrio (grises cálidos + rojo Praisa sólido) */
+[data-theme="claro"]{--page:#F3F1EE;--bg:#F3F1EE;--side:#EAE7E2;--surface:#FFFFFF;--surface2:#F5F3F0;--line:#DDD9D2;--text:#2B2A28;--muted:#77726A;--accent-text:#B5121B;--red:#B5121B;--glow1:transparent;--glow2:transparent;--grain:0;--shadow:none}
+[data-theme="claro"] body::after,[data-theme="claro"] .topbar::after{display:none!important}
+[data-theme="claro"] .topbar{background:#B5121B!important;box-shadow:none!important}
+[data-theme="claro"] .composer{background:#FFFFFF!important;border:1px solid #D3CEC6!important;box-shadow:none!important}
+[data-theme="claro"] .composer:focus-within{border-color:#8A857C!important;box-shadow:none!important;outline:none!important}
+[data-theme="claro"] .avatar{background:#B5121B!important;box-shadow:none!important}
+[data-theme="claro"] #sendBtn{background:#B5121B!important;box-shadow:none!important}
+[data-theme="claro"] .msg.user .bubble{background:#E4E1DB!important;color:#2B2A28!important;border:0!important}
+[data-theme="claro"] .msg.bot .bwrap .bubble{box-shadow:none!important;border-color:#DDD9D2;color:#3D3B37}
+[data-theme="claro"] .msg.bot .bubble strong,[data-theme="claro"] .ficha-tit{color:#1F1E1C}
+[data-theme="claro"] .ficha-marca{background:transparent;border:1px solid #DDD9D2;color:#5C5850}
+[data-theme="claro"] .src-ic{background:#F5F3F0}
+[data-theme="claro"] .src-card{border-color:#DDD9D2}
 .ficha table.kv td:first-child{color:var(--muted);background:var(--surface2);width:36%;font-weight:500}
 .msg.bot .bubble.ficha>p.ficha-nota{font-size:14px;line-height:1.6;color:var(--muted);border-top:1px solid var(--line);margin:16px 0 0;padding:12px 20px 0}
 .ficha-nota strong{color:var(--text)}
