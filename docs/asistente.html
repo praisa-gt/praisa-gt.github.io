@@ -325,8 +325,7 @@ dialog::backdrop{animation:fadein .3s both;backdrop-filter:blur(4px)}
 /* ===== Estilo minimalista v4 ===== */
 [data-theme="claro"]{--page:#FFFFFF;--bg:#FFFFFF;--side:#FAFAFA;--surface:#FFFFFF;--surface2:#F2F2F4;--line:#E8E8EC;--text:#1C1C20;--muted:#6B6B75;--glass:#FFFFFF;--shadow:0 1px 2px rgba(0,0,0,.05)}
 [data-theme="oscuro"]{--page:#141518;--bg:#141518;--side:#17181C;--surface:#1C1D22;--surface2:#24262C;--line:#2A2C33;--glass:#1C1D22;--shadow:0 1px 2px rgba(0,0,0,.4)}
-body::before,body::after,.topbar::after{display:none!important}
-.topbar{background:var(--bg);color:var(--text);box-shadow:none;border-bottom:1px solid var(--line);padding:10px 24px;min-height:64px}
+body::before,body::after,.topbar{background:var(--bg);color:var(--text);box-shadow:none;border-bottom:1px solid var(--line);padding:10px 24px;min-height:64px}
 .wordmark{background:var(--red);color:#fff;font-size:22px;padding:4px 12px;border-radius:8px}
 .product{color:var(--text);font-size:20px;font-weight:600;letter-spacing:0}
 .pill-ghost{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:500;font-size:14px;padding:6px 14px;min-height:38px}
@@ -653,6 +652,28 @@ body::before,body::after{display:block!important}
 #themeBtn:hover svg{transform:rotate(40deg)}
 @media (max-width:820px){.hero h1{font-size:34px!important}.hero p{font-size:16px!important}.hero-gauge{width:68px;height:68px}}
 @media (prefers-reduced-motion:reduce){.hero-gauge,.hero h1 .wi,.chip,.msg.user,.msg.bot .bwrap .bubble,.copy-btn{animation:none!important}.g-needle{animation:none!important;transform:rotate(28deg)!important}.msg.is-thinking .avatar .g-needle{transform:rotate(0)!important}}
+/* ===== Barra roja con vida (v7.1) ===== */
+html[data-theme] .topbar{background:linear-gradient(180deg,#D7142F 0%,#B8102A 55%,#A50D23 100%)!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 -1px 0 rgba(0,0,0,.18) inset,0 8px 24px -14px rgba(110,0,18,.55)!important;overflow:hidden!important;transition:box-shadow .3s}
+html[data-theme] .topbar.scrolled{box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 12px 30px -10px rgba(90,0,14,.6)!important}
+html[data-theme] .topbar::after{content:""!important;display:block!important;position:absolute;top:0;bottom:0;left:0;width:30%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent)!important;animation:sheen 9s 1.2s ease-in-out infinite!important}
+html[data-theme] .topbar::before{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.0) 20%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 80%,transparent 100%);background-size:40% 100%;background-repeat:no-repeat;
+  animation:railrun 6s linear infinite;opacity:.8}
+@keyframes railrun{from{background-position:-60% 0}to{background-position:160% 0}}
+.topbar>*{position:relative;z-index:1}
+.wordmark-logo{box-shadow:0 6px 16px -6px rgba(60,0,8,.55),0 0 0 1px rgba(255,255,255,.6) inset!important;transition:transform .3s cubic-bezier(.34,1.45,.5,1),box-shadow .3s!important}
+.wordmark-logo:hover{transform:translateY(-1px) rotate(-1.5deg) scale(1.03)!important;box-shadow:0 10px 22px -8px rgba(60,0,8,.6)!important}
+.product-name{text-shadow:0 2px 10px rgba(0,0,0,.18)}
+.brand{animation:brandin .7s .1s cubic-bezier(.2,.8,.2,1) both}
+.top-actions>*{animation:actin .5s cubic-bezier(.2,.8,.2,1) both}
+.top-actions>*:nth-child(2){animation-delay:.25s}.top-actions>*:nth-child(3){animation-delay:.32s}.top-actions>*:nth-child(4){animation-delay:.39s}.top-actions>*:nth-child(5){animation-delay:.46s}
+@keyframes brandin{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes actin{from{opacity:0;transform:translateY(-8px) scale(.9)}to{opacity:1;transform:none}}
+#fbBtn{box-shadow:0 4px 14px -6px rgba(60,0,8,.5)!important}
+#fbBtn:hover{transform:translateY(-1px)!important}
+@media (prefers-reduced-motion:reduce){html[data-theme] .topbar::after,html[data-theme] .topbar::before,.brand,.top-actions>*{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1051,6 +1072,7 @@ body::before,body::after{display:block!important}
     }, 2200);
   })();
 
+  (function () { var tb = document.querySelector('.topbar'); function f() { tb.classList.toggle('scrolled', window.scrollY > 4); } window.addEventListener('scroll', f, { passive: true }); f(); })();
   // ===== Conversación =====
   function showChat() { main.classList.remove('is-empty'); main.classList.add('is-chat'); }
   function showEmpty() { main.classList.remove('is-chat'); main.classList.add('is-empty'); }
