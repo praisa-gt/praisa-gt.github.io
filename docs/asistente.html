@@ -2,6 +2,7 @@
 <html lang="es" data-theme="oscuro">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem('praisa_ia_theme');if(t!=='claro'&&t!=='oscuro')t=(window.matchMedia&&!matchMedia('(prefers-color-scheme: dark)').matches)?'claro':'oscuro';document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Alfa · Praisa</title>
@@ -325,7 +326,8 @@ dialog::backdrop{animation:fadein .3s both;backdrop-filter:blur(4px)}
 /* ===== Estilo minimalista v4 ===== */
 [data-theme="claro"]{--page:#FFFFFF;--bg:#FFFFFF;--side:#FAFAFA;--surface:#FFFFFF;--surface2:#F2F2F4;--line:#E8E8EC;--text:#1C1C20;--muted:#6B6B75;--glass:#FFFFFF;--shadow:0 1px 2px rgba(0,0,0,.05)}
 [data-theme="oscuro"]{--page:#141518;--bg:#141518;--side:#17181C;--surface:#1C1D22;--surface2:#24262C;--line:#2A2C33;--glass:#1C1D22;--shadow:0 1px 2px rgba(0,0,0,.4)}
-body::before,body::after,.topbar{background:var(--bg);color:var(--text);box-shadow:none;border-bottom:1px solid var(--line);padding:10px 24px;min-height:64px}
+body::before,body::after,.topbar::after{display:none!important}
+.topbar{background:var(--bg);color:var(--text);box-shadow:none;border-bottom:1px solid var(--line);padding:10px 24px;min-height:64px}
 .wordmark{background:var(--red);color:#fff;font-size:22px;padding:4px 12px;border-radius:8px}
 .product{color:var(--text);font-size:20px;font-weight:600;letter-spacing:0}
 .pill-ghost{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:500;font-size:14px;padding:6px 14px;min-height:38px}
@@ -570,7 +572,6 @@ body::before,body::after{display:block!important}
 @media (max-width:820px){.wordmark-logo{padding:4px 8px!important}.wordmark-logo img{height:30px}}
 /* ===== Movimiento v7: menos efectos de IA, más vida con identidad industrial ===== */
 /* Se quitan los efectos en bucle que delatan plantilla de IA */
-.topbar::after{display:none!important}
 .hero h1,[data-theme="claro"] .hero h1{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:var(--text)!important;animation:none!important}
 .main.is-empty .hero{animation:rise .6s cubic-bezier(.2,.7,.2,1) both!important}
 .composer:focus-within{animation:none!important}
@@ -674,6 +675,84 @@ html[data-theme] .topbar::before{content:"";position:absolute;left:0;right:0;bot
 #fbBtn{box-shadow:0 4px 14px -6px rgba(60,0,8,.5)!important}
 #fbBtn:hover{transform:translateY(-1px)!important}
 @media (prefers-reduced-motion:reduce){html[data-theme] .topbar::after,html[data-theme] .topbar::before,.brand,.top-actions>*{animation:none!important}}
+/* ===== v8: modo oscuro cálido, botón y ventana de comentarios ===== */
+html[data-theme="oscuro"]{--page:#191816;--bg:#191816;--side:#1F1E1B;--surface:#252421;--surface2:#2E2D29;--line:#393732;--text:#EEEBE6;--muted:#A7A198;--accent-text:#F2707D;--glass:#252421;--glow1:transparent;--glow2:transparent;--grain:.035;--shadow:0 10px 30px -18px rgba(0,0,0,.6)}
+html[data-theme="oscuro"] body{background:#191816}
+html[data-theme="oscuro"] body::after{display:none!important}
+html[data-theme="oscuro"] .side{background:#1F1E1B!important;box-shadow:none!important;border-right-color:#2C2A26!important}
+html[data-theme="oscuro"] .composer{background:#252421!important;border:1px solid #3B3934!important;box-shadow:0 10px 30px -20px rgba(0,0,0,.7)!important}
+html[data-theme="oscuro"] .composer:focus-within{border-color:#6E6A62!important;box-shadow:0 0 0 3px rgba(238,235,230,.06),0 10px 30px -20px rgba(0,0,0,.7)!important;outline:none!important}
+html[data-theme="oscuro"] .composer textarea::placeholder{color:#8C877F}
+html[data-theme="oscuro"] .msg.user .bubble{background:#34322D!important;color:#EEEBE6!important;border:0!important;box-shadow:none!important}
+html[data-theme="oscuro"] .msg.bot .bwrap .bubble{background:#232220!important;border:1px solid #33312C!important;box-shadow:none!important;color:#DEDAD3}
+html[data-theme="oscuro"] .msg.bot .bubble strong,html[data-theme="oscuro"] .ficha-tit{color:#F6F3EE}
+html[data-theme="oscuro"] .msg.bot .bubble thead th{background:#2C2A26}
+html[data-theme="oscuro"] .new-btn{background:#262521!important;border:1px solid #393732!important;box-shadow:none!important}
+html[data-theme="oscuro"] .new-btn:hover{background:#2E2D29!important}
+html[data-theme="oscuro"] .chip{background:#262521;color:#B9B3AA}
+html[data-theme="oscuro"] .chip:hover{background:#312F2B;color:#EEEBE6}
+html[data-theme="oscuro"] .hist-row:hover,html[data-theme="oscuro"] .hist-row.on{background:#2A2925}
+html[data-theme="oscuro"] .atajo:hover{background:#2A2925}
+html[data-theme="oscuro"] .copy-btn{border-color:#3B3934;color:#D6D2CB}
+html[data-theme="oscuro"] .avatar{background:#262521!important;border-color:#3B3934}
+html[data-theme="oscuro"] .src-card{background:#262521;border-color:#393732}
+html[data-theme="oscuro"] .g-face{fill:#232220;stroke:#3B3934}
+html[data-theme="oscuro"] .send,html[data-theme="oscuro"] #sendBtn{background:#C4132E!important;box-shadow:none!important}
+html[data-theme="oscuro"] .help-pop{background:#252421;border-color:#393732}
+/* Botón Comentarios: vidrio sobre la barra, sin bloque blanco */
+#fbBtn{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.38)!important;font-weight:600!important;box-shadow:0 1px 0 rgba(255,255,255,.2) inset!important;position:relative}
+#fbBtn:hover{background:rgba(255,255,255,.24)!important;border-color:rgba(255,255,255,.6)!important}
+#fbBtn svg{transition:transform .3s cubic-bezier(.34,1.45,.5,1)}
+#fbBtn:hover svg{transform:translateY(-1px) rotate(-8deg)}
+/* Ventana de comentarios */
+#fbDlg{width:min(520px,calc(100vw - 24px))!important;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:0 30px 80px -30px rgba(0,0,0,.55);overflow:hidden}
+#fbDlg::backdrop{background:rgba(20,18,16,.5);backdrop-filter:blur(3px)}
+.fb-form{position:relative;padding:0 24px 20px!important;gap:10px!important}
+.fb-form::before{content:"";display:block;height:4px;margin:0 -24px 18px;background:linear-gradient(90deg,#B5121B,#E0344B 60%,#B5121B)}
+.fb-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:6px}
+.fb-badge{flex:0 0 44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(199,13,41,.09);color:var(--accent-text);animation:popin .5s .1s both}
+.fb-head h2{margin:0 0 3px;font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:700;letter-spacing:.2px;color:var(--text)}
+.fb-head p{margin:0;font-size:14px;color:var(--muted);line-height:1.4}
+.fb-x{margin-left:auto;flex:0 0 36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,color .15s,transform .2s}
+.fb-x:hover{background:var(--surface2);color:var(--text);transform:rotate(90deg)}
+.fb-types{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px!important;margin:4px 0 6px}
+.fb-type{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:72px!important;border-radius:14px!important;border:1.5px solid var(--line)!important;background:var(--bg)!important;color:var(--muted)!important;font-size:13.5px!important;font-weight:600;padding:10px 6px!important;transition:border-color .18s,background .18s,color .18s,transform .18s!important}
+.fb-type svg{width:22px;height:22px;transition:transform .25s cubic-bezier(.34,1.45,.5,1)}
+.fb-type:hover{transform:translateY(-2px);color:var(--text)!important;border-color:var(--muted)!important}
+.fb-type[aria-pressed="true"]{border-color:var(--red)!important;background:rgba(199,13,41,.07)!important;color:var(--accent-text)!important}
+.fb-type[aria-pressed="true"] svg{transform:scale(1.15)}
+html[data-theme="oscuro"] .fb-type[aria-pressed="true"]{background:rgba(242,112,125,.1)!important;border-color:#E0485C!important}
+.fb-lbl{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600;color:var(--text);margin-top:4px}
+.fb-count{font-weight:500;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.fb-text{font-size:16px!important;background:var(--bg)!important;border:1px solid var(--line)!important;border-radius:12px!important;padding:11px 14px!important;transition:border-color .18s,box-shadow .18s;min-height:0}
+textarea.fb-text{min-height:104px!important}
+.fb-text:focus{outline:none!important;border-color:var(--red)!important;box-shadow:0 0 0 3px rgba(199,13,41,.12)}
+html[data-theme="oscuro"] .fb-text:focus{border-color:#8A857C!important;box-shadow:0 0 0 3px rgba(238,235,230,.06)}
+.fb-ctx{position:relative;align-items:center!important;gap:10px!important;cursor:pointer;padding:8px 10px;margin:2px -10px 0;border-radius:10px;transition:background .15s}
+.fb-ctx:hover{background:var(--surface2)}
+.fb-ctx input{position:absolute;opacity:0;width:1px;height:1px}
+.fb-check{flex:0 0 18px;height:18px;border-radius:5px;border:1.5px solid var(--muted);display:flex;align-items:center;justify-content:center;transition:background .15s,border-color .15s}
+.fb-check::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);margin-top:-2px;transition:transform .2s cubic-bezier(.34,1.45,.5,1)}
+.fb-ctx input:checked+.fb-check{background:var(--red);border-color:var(--red)}
+.fb-ctx input:checked+.fb-check::after{transform:rotate(45deg) scale(1)}
+.fb-ctx input:focus-visible+.fb-check{outline:2px solid var(--red);outline-offset:2px}
+.fb-ctx input:disabled+.fb-check{opacity:.4}
+.fb-foot{margin-top:6px;padding-top:14px;border-top:1px solid var(--line)}
+.fb-status{font-size:13.5px}
+.fb-status.err{color:var(--accent-text)}
+.fb-status.ok{color:#2E8B57;font-weight:600}
+html[data-theme="oscuro"] .fb-status.ok{color:#6CCB94}
+.fb-status.wait{color:var(--muted)}
+.fb-status.ok::before{content:"✓ ";font-weight:700}
+.fb-cancel{border-radius:999px!important;transition:background .15s,color .15s}
+.fb-cancel:hover{background:var(--surface2);color:var(--text)}
+.fb-go{display:inline-flex!important;align-items:center;gap:8px;transition:transform .18s,filter .18s,box-shadow .18s!important;box-shadow:0 6px 16px -8px rgba(199,13,41,.7)}
+.fb-go:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.07)}
+.fb-go svg{transition:transform .2s}
+.fb-go:hover:not(:disabled) svg{transform:translateX(3px)}
+.fb-form.sent .fb-go{background:#2E8B57!important;box-shadow:none}
+@media (max-width:480px){.fb-type{min-height:64px!important;font-size:12.5px!important}.fb-form{padding:0 18px 16px!important}.fb-form::before{margin:0 -18px 16px}}
+@media (prefers-reduced-motion:reduce){.fb-badge{animation:none}}
 </style>
 </head>
 <body>
@@ -761,22 +840,28 @@ html[data-theme] .topbar::before{content:"";position:absolute;left:0;right:0;bot
 
 <dialog id="fbDlg" aria-labelledby="fbTitle">
   <form id="fbForm" class="fb-form">
-    <h2 id="fbTitle">Comentarios a mejorar</h2>
-    <p>Cuéntanos qué funcionó, qué falló o qué te gustaría que hiciera. Así mejoramos el asistente.</p>
-    <div class="fb-types" role="group" aria-label="Tipo de comentario">
-      <button type="button" class="fb-type" data-v="bien" aria-pressed="false">👍 Funcionó bien</button>
-      <button type="button" class="fb-type" data-v="mal" aria-pressed="true">👎 Algo falló</button>
-      <button type="button" class="fb-type" data-v="idea" aria-pressed="false">💡 Idea</button>
+    <div class="fb-head">
+      <span class="fb-badge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path><path d="M8.5 11h7M8.5 14h4"></path></svg></span>
+      <div>
+        <h2 id="fbTitle">Cuéntanos cómo te fue</h2>
+        <p>Lo que nos digas llega directo a quien mejora a Alfa.</p>
+      </div>
+      <button type="button" class="fb-x" id="fbX" aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
     </div>
-    <label class="sr-only" for="fbName">Tu nombre</label>
-      <input id="fbName" class="fb-text fb-name" maxlength="60" autocomplete="name" placeholder="Tu nombre" style="min-height:0;height:auto;padding:10px 12px;margin-bottom:8px">
-      <label class="sr-only" for="fbText">Tu comentario</label>
-    <textarea id="fbText" class="fb-text" maxlength="800" placeholder="Escribe aquí tu comentario"></textarea>
-    <label class="fb-ctx"><input id="fbCtx" type="checkbox" checked><span id="fbCtxLbl">Incluir la última consulta y respuesta para entender mejor el caso</span></label>
+    <div class="fb-types" role="group" aria-label="Tipo de comentario">
+      <button type="button" class="fb-type" data-v="bien" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-7c1.7 0 2.6 1 2.3 2.7L13 9h5.4a2 2 0 0 1 2 2.4l-1.3 6.5A2.5 2.5 0 0 1 16.6 20H7"></path></svg><span>Funcionó bien</span></button>
+      <button type="button" class="fb-type" data-v="mal" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5v.1"></path></svg><span>Algo falló</span></button>
+      <button type="button" class="fb-type" data-v="idea" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"></path></svg><span>Tengo una idea</span></button>
+    </div>
+    <label class="fb-lbl" for="fbName">Tu nombre</label>
+    <input id="fbName" class="fb-text fb-name" maxlength="60" autocomplete="name" placeholder="Ej.: Gerber Agustín">
+    <label class="fb-lbl" for="fbText">Comentario <span id="fbCount" class="fb-count">0/800</span></label>
+    <textarea id="fbText" class="fb-text" maxlength="800" placeholder="¿Qué pasó? Si algo falló, cuéntanos qué esperabas que respondiera."></textarea>
+    <label class="fb-ctx"><input id="fbCtx" type="checkbox" checked><span class="fb-check" aria-hidden="true"></span><span id="fbCtxLbl">Incluir la última consulta y respuesta para entender mejor el caso</span></label>
     <div class="fb-foot">
       <span id="fbStatus" class="fb-status" role="status"></span>
       <button type="button" id="fbCancel" class="fb-cancel">Cancelar</button>
-      <button type="submit" id="fbGo" class="fb-go">Enviar</button>
+      <button type="submit" id="fbGo" class="fb-go"><span>Enviar</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
     </div>
   </form>
 </dialog>
@@ -816,13 +901,13 @@ html[data-theme] .topbar::before{content:"";position:absolute;left:0;right:0;bot
   // <parser>
   function parseInline(s) {
     var out = [], last = 0, m;
-    var re = /\*\*([^*]+)\*\*|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|`([^`]+)`|(?:^|(?<=[\s(]))\*([^*\s][^*]*?)\*(?=$|[\s.,;:!?)])/g;
+    var re = /\*\*([^*]+)\*\*|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|`([^`]+)`|(^|[\s(])\*([^*\s][^*]*?)\*(?=$|[\s.,;:!?)])/g;
     while ((m = re.exec(s)) !== null) {
       if (m.index > last) out.push({ t: 'text', v: s.slice(last, m.index) });
       if (m[1] !== undefined) out.push({ t: 'b', v: m[1] });
       else if (m[2] !== undefined) out.push({ t: 'a', v: m[2], href: m[3] });
       else if (m[4] !== undefined) out.push({ t: 'code', v: m[4] });
-      else out.push({ t: 'i', v: m[5] });
+      else { if (m[5]) out.push({ t: 'text', v: m[5] }); out.push({ t: 'i', v: m[6] }); }
       last = re.lastIndex;
     }
     if (last < s.length) out.push({ t: 'text', v: s.slice(last) });
@@ -1103,7 +1188,7 @@ html[data-theme] .topbar::before{content:"";position:absolute;left:0;right:0;bot
     var has = !!(fbCtx.q || fbCtx.r);
     $('fbCtx').checked = has; $('fbCtx').disabled = !has;
     $('fbCtxLbl').textContent = has ? 'Incluir la consulta y respuesta para entender mejor el caso' : 'Aún no hay una consulta para adjuntar';
-    $('fbText').value = ''; $('fbStatus').textContent = ''; $('fbGo').disabled = false;
+    $('fbText').value = ''; fbSt('', ''); $('fbCount').textContent = '0/800'; $('fbForm').classList.remove('sent'); $('fbGo').disabled = false;
     try { var nmSaved = localStorage.getItem('praisa_ia_nombre'); if (nmSaved && !$('fbName').value) $('fbName').value = nmSaved; } catch (e) {}
     setFbType('mal');
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
@@ -1112,16 +1197,16 @@ html[data-theme] .topbar::before{content:"";position:absolute;left:0;right:0;bot
   function closeFeedback() { var d = $('fbDlg'); if (d.close) d.close(); else d.removeAttribute('open'); }
   function submitFeedback(e) {
     e.preventDefault();
-    if (!$('fbName').value.trim()) { $('fbStatus').textContent = 'Escribe tu nombre.'; $('fbName').focus(); return; }
+    if (!$('fbName').value.trim()) { fbSt('Escribe tu nombre.', 'err'); $('fbName').focus(); return; }
     var txt = $('fbText').value.trim();
-    if (!txt && fbType !== 'bien') { $('fbStatus').textContent = 'Escribe un comentario.'; $('fbText').focus(); return; }
+    if (!txt && fbType !== 'bien') { fbSt('Escribe un comentario.', 'err'); $('fbText').focus(); return; }
     var useCtx = $('fbCtx').checked;
     var val = fbType === 'bien' ? 'bien' : 'mal';
     var com = (fbType === 'idea' ? '[Idea] ' : '') + txt;
-    $('fbGo').disabled = true; $('fbStatus').textContent = 'Enviando…';
+    $('fbGo').disabled = true; fbSt('Enviando…', 'wait');
     sendFeedback(val, com, useCtx ? fbCtx.q : '', useCtx ? fbCtx.r : '').then(function (ok) {
-      if (ok) { $('fbStatus').textContent = '✅ Gracias, lo revisaremos'; setTimeout(closeFeedback, 1100); }
-      else { $('fbStatus').textContent = '⚠️ No se pudo enviar. Intenta de nuevo.'; $('fbGo').disabled = false; }
+      if (ok) { fbSt('Gracias, lo vamos a revisar', 'ok'); $('fbForm').classList.add('sent'); setTimeout(closeFeedback, 1500); }
+      else { fbSt('No se pudo enviar. Revisa tu internet e intenta de nuevo.', 'err'); $('fbGo').disabled = false; }
     });
   }
   // 1 dic 2026: las fuentes con link al PDF se muestran como tarjetas.
@@ -1498,6 +1583,10 @@ html[data-theme] .topbar::before{content:"";position:absolute;left:0;right:0;bot
   $('fbBtn').addEventListener('click', function () { openFeedback(); });
   $('fbForm').addEventListener('submit', submitFeedback);
   $('fbCancel').addEventListener('click', closeFeedback);
+  $('fbX').addEventListener('click', closeFeedback);
+  function fbSt(t, k) { var n = $('fbStatus'); n.textContent = t; n.className = 'fb-status' + (k ? ' ' + k : ''); }
+  $('fbText').addEventListener('input', function () { $('fbCount').textContent = $('fbText').value.length + '/800'; });
+  $('fbDlg').addEventListener('click', function (e) { if (e.target === $('fbDlg')) closeFeedback(); });
   Array.prototype.forEach.call(document.querySelectorAll('.fb-type'), function (b) { b.addEventListener('click', function () { setFbType(b.getAttribute('data-v')); }); });
   $('logoutBtn').addEventListener('click', function () {
     token = ''; try { sessionStorage.removeItem(AUTH_KEY); } catch (e) {}
