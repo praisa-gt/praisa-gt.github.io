@@ -569,6 +569,90 @@ body::before,body::after{display:block!important}
 .wordmark-logo:focus-visible{outline:3px solid #fff!important;outline-offset:2px}
 .brand{flex:0 1 auto;min-width:0}
 @media (max-width:820px){.wordmark-logo{padding:4px 8px!important}.wordmark-logo img{height:30px}}
+/* ===== Movimiento v7: menos efectos de IA, más vida con identidad industrial ===== */
+/* Se quitan los efectos en bucle que delatan plantilla de IA */
+.topbar::after{display:none!important}
+.hero h1,[data-theme="claro"] .hero h1{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:var(--text)!important;animation:none!important}
+.main.is-empty .hero{animation:rise .6s cubic-bezier(.2,.7,.2,1) both!important}
+.composer:focus-within{animation:none!important}
+.send.ready:not(:disabled){animation:none}
+.msg.bot .bubble>.h::before{animation:none!important}
+/* Manómetro del inicio */
+.hero{gap:10px!important}
+.hero-gauge{width:84px;height:84px;margin:0 auto 6px;animation:gaugein .7s cubic-bezier(.2,.8,.2,1) both}
+.gauge{width:100%;height:100%;display:block;overflow:visible}
+.g-face{fill:var(--surface);stroke:var(--line);stroke-width:2.2}
+.g-tick{stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+.g-tick.minor{stroke-width:1.2;opacity:.6}
+.g-zone{fill:none;stroke:var(--red);stroke-width:3.2;stroke-linecap:round}
+.g-needle line{stroke:var(--red);stroke-width:2.6;stroke-linecap:round}
+.g-hub{fill:var(--text)}
+.g-needle{transform-origin:32px 32px;transform:rotate(-135deg)}
+.hero-gauge .g-needle{animation:needlein 1.5s .25s cubic-bezier(.34,1.45,.5,1) forwards,needleidle 4.5s 1.9s ease-in-out infinite}
+@keyframes gaugein{from{opacity:0;transform:scale(.7) rotate(-20deg)}to{opacity:1;transform:none}}
+@keyframes needlein{from{transform:rotate(-135deg)}to{transform:rotate(28deg)}}
+@keyframes needleidle{0%,100%{transform:rotate(28deg)}30%{transform:rotate(31deg)}55%{transform:rotate(26deg)}80%{transform:rotate(29.5deg)}}
+.hero-gauge:hover .g-needle{animation:needlekick .9s cubic-bezier(.34,1.45,.5,1) both}
+@keyframes needlekick{0%{transform:rotate(28deg)}35%{transform:rotate(110deg)}100%{transform:rotate(28deg)}}
+/* Saludo palabra por palabra */
+.hero h1{font-family:'Barlow',sans-serif!important;font-weight:600!important;font-size:46px!important;letter-spacing:-.6px;justify-content:center;gap:0!important;display:block!important;line-height:1.1!important}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
+.hero h1 .wi{display:inline-block;animation:wordup .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wordup{from{transform:translateY(105%)}to{transform:none}}
+.hero p{font-size:19px!important;color:var(--muted);animation:rise .7s .45s both!important}
+.main.is-empty .composer-wrap{animation:rise .7s .55s cubic-bezier(.2,.8,.2,1) both!important}
+.chips{animation:none!important}
+.chip{animation:rise .5s both!important}
+.chip:nth-child(1){animation-delay:.7s!important}.chip:nth-child(2){animation-delay:.78s!important}.chip:nth-child(3){animation-delay:.86s!important}
+/* Sugerencias: flecha que aparece al pasar el mouse */
+.chip{position:relative;transition:background .2s,color .2s,transform .2s,padding .25s!important}
+.chip::after{content:"→";display:inline-block;width:0;opacity:0;overflow:hidden;transition:width .25s,opacity .2s,margin .25s;margin-left:0}
+.chip:hover{transform:translateY(-2px)!important}
+.chip:hover::after{width:1em;opacity:1;margin-left:6px}
+/* Avatar con mini manómetro */
+.avatar{background:var(--surface)!important;border:1.5px solid var(--line);padding:2px;box-shadow:none!important}
+[data-theme="claro"] .avatar{background:#fff!important}
+.avatar .g-face{fill:transparent;stroke:none}
+.avatar .g-tick{stroke:var(--muted);stroke-width:3}
+.avatar .g-needle line{stroke-width:4}
+.avatar .g-needle{animation:needlein .8s .1s cubic-bezier(.34,1.45,.5,1) forwards}
+.msg.is-thinking .avatar{border-color:var(--red);animation:popin .5s both!important}
+.msg.is-thinking .avatar .g-needle{animation:needlescan 1.6s cubic-bezier(.45,0,.55,1) infinite alternate}
+@keyframes needlescan{from{transform:rotate(-120deg)}to{transform:rotate(120deg)}}
+/* Indicador de "pensando": sin puntos genéricos, texto que cambia con transición */
+.is-thinking .dots{display:none}
+.typing .step{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:var(--muted)!important;animation:none!important;display:inline-block}
+.typing .step.out{animation:stepout .22s ease-in forwards!important}
+.typing .step.in{animation:stepin .3s cubic-bezier(.2,.8,.2,1) both!important}
+@keyframes stepout{to{opacity:0;transform:translateY(-8px)}}
+@keyframes stepin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.typing .secs{font-size:12.5px;color:var(--muted);opacity:.7;font-variant-numeric:tabular-nums;min-width:2.5em}
+.typing .secs:empty{display:none}
+/* Mensajes: el tuyo sube desde la derecha, la respuesta se despliega */
+.msg.user{animation:userin .45s cubic-bezier(.2,.8,.2,1) both!important}
+.msg.user .bubble{transform-origin:100% 100%}
+@keyframes userin{from{opacity:0;transform:translate(24px,10px) scale(.96)}to{opacity:1;transform:none}}
+.msg.bot:not(.is-thinking) .bwrap .bubble{animation:unfold .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes unfold{from{opacity:0;clip-path:inset(0 0 100% 0 round 16px);transform:translateY(6px)}to{opacity:1;clip-path:inset(0 0 0 0 round 16px);transform:none}}
+.msg.bot .bubble>.h::before{transform-origin:top;animation:drawline .6s .3s cubic-bezier(.2,.8,.2,1) both!important}
+@keyframes drawline{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.copy-btn{animation:rise .4s .5s both}
+/* Botón enviar: la flecha sale disparada y regresa */
+.send.fly svg{animation:fly .65s cubic-bezier(.5,0,.3,1) both}
+@keyframes fly{0%{transform:none}40%{transform:translateX(26px);opacity:0}41%{transform:translateX(-22px);opacity:0}100%{transform:none;opacity:1}}
+/* Atajos y historial con un poco más de respuesta */
+.atajo:hover .ico{transform:translateX(2px) scale(1.12)!important}
+.hist-row{transition:background .18s,transform .18s!important}
+.hist-row:hover{transform:translateX(2px)}
+.new-btn svg{transition:transform .35s cubic-bezier(.34,1.45,.5,1)}
+.new-btn:hover svg{transform:rotate(90deg)}
+#topNewBtn:hover svg{transform:rotate(90deg);transition:transform .35s cubic-bezier(.34,1.45,.5,1)}
+#helpBtn:hover svg{animation:wiggle .5s ease}
+@keyframes wiggle{25%{transform:rotate(-12deg)}75%{transform:rotate(10deg)}}
+#themeBtn svg{transition:transform .5s cubic-bezier(.34,1.45,.5,1)}
+#themeBtn:hover svg{transform:rotate(40deg)}
+@media (max-width:820px){.hero h1{font-size:34px!important}.hero p{font-size:16px!important}.hero-gauge{width:68px;height:68px}}
+@media (prefers-reduced-motion:reduce){.hero-gauge,.hero h1 .wi,.chip,.msg.user,.msg.bot .bwrap .bubble,.copy-btn{animation:none!important}.g-needle{animation:none!important;transform:rotate(28deg)!important}.msg.is-thinking .avatar .g-needle{transform:rotate(0)!important}}
 </style>
 </head>
 <body>
@@ -635,7 +719,8 @@ body::before,body::after{display:block!important}
 
     <main id="main" class="main is-empty">
       <div class="hero" id="hero">
-        <h1><span class="hello">Hola</span><svg class="spark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9AA7"/><stop offset="1" stop-color="#E8384F"/></linearGradient></defs><path class="s1" fill="url(#sg)" d="M26 4c2 14 8 20 22 22-14 2-20 8-22 22-2-14-8-20-22-22 14-2 20-8 22-22z"/><path class="s2" fill="url(#sg)" d="M50 34c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11z"/><path class="s3" fill="url(#sg)" d="M52 2c.7 4 2 5.3 6 6-4 .7-5.3 2-6 6-.7-4-2-5.3-6-6 4-.7 5.3-2 6-6z"/></svg></h1>
+        <div class="hero-gauge" id="heroGauge" aria-hidden="true"></div>
+        <h1 id="heroTitle"><span class="hello">Hola</span></h1>
         <p>Soy Alfa, el asistente técnico de Praisa. ¿Qué necesitas consultar?</p>
       </div>
       <div class="log" id="log" role="log" aria-live="polite" aria-label="Conversación"></div>
@@ -910,6 +995,62 @@ body::before,body::after{display:block!important}
     $('chips').appendChild(b);
   });
 
+  // ===== Movimiento v7: manómetro, saludo, ejemplos =====
+  var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function gaugeSVG(mini) {
+    function pt(a, r) { var t = a * Math.PI / 180; return [(32 + r * Math.sin(t)).toFixed(2), (32 - r * Math.cos(t)).toFixed(2)]; }
+    var ticks = '', n = mini ? 5 : 11;
+    for (var k = 0; k < n; k++) {
+      var a = -135 + k * 270 / (n - 1), major = mini || k % 2 === 0;
+      var p1 = pt(a, mini ? 19 : 22), p2 = pt(a, major ? (mini ? 14 : 16.5) : 19);
+      ticks += '<line class="g-tick' + (major ? '' : ' minor') + '" x1="' + p1[0] + '" y1="' + p1[1] + '" x2="' + p2[0] + '" y2="' + p2[1] + '"/>';
+    }
+    var z1 = pt(75, 25), z2 = pt(135, 25);
+    var zone = mini ? '' : '<path class="g-zone" d="M' + z1[0] + ' ' + z1[1] + ' A25 25 0 0 1 ' + z2[0] + ' ' + z2[1] + '"/>';
+    return '<svg class="gauge' + (mini ? ' mini' : '') + '" viewBox="0 0 64 64" aria-hidden="true">' +
+      '<circle class="g-face" cx="32" cy="32" r="' + (mini ? 26 : 29) + '"/>' + zone + ticks +
+      '<g class="g-needle"><line x1="32" y1="' + (mini ? 36 : 37) + '" x2="32" y2="' + (mini ? 13 : 11) + '"/></g>' +
+      '<circle class="g-hub" cx="32" cy="32" r="' + (mini ? 3.6 : 3.2) + '"/></svg>';
+  }
+  function makeAvatar() { var a = el('div', 'avatar'); a.innerHTML = gaugeSVG(true); return a; }
+  $('heroGauge').innerHTML = gaugeSVG(false);
+  function swapStep(node, txt) {
+    if (REDUCED) { node.textContent = txt; return; }
+    node.classList.remove('in'); node.classList.add('out');
+    setTimeout(function () { node.textContent = txt; node.classList.remove('out'); node.classList.add('in'); }, 220);
+  }
+  function flySend() {
+    if (REDUCED) return;
+    sendBtn.classList.remove('fly'); void sendBtn.offsetWidth; sendBtn.classList.add('fly');
+    setTimeout(function () { sendBtn.classList.remove('fly'); }, 700);
+  }
+  (function greet() {
+    var h = new Date().getHours(), saludo = h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches', nombre = '';
+    try { nombre = (localStorage.getItem('praisa_ia_nombre') || '').trim().split(/\s+/)[0] || ''; } catch (e) {}
+    var t = $('heroTitle'); t.textContent = '';
+    var words = (saludo + (nombre ? ', ' + nombre : '')).split(' ');
+    words.forEach(function (w, k) {
+      var m = el('span', 'w'), inner = el('span', 'wi', w); inner.style.animationDelay = (0.15 + k * 0.09) + 's';
+      m.appendChild(inner); t.appendChild(m); if (k < words.length - 1) t.appendChild(document.createTextNode(' '));
+    });
+    t.setAttribute('aria-label', words.join(' '));
+  })();
+  (function placeholderTypewriter() {
+    var base = msg.getAttribute('placeholder');
+    var EJ = ['válvula de bola de 2" roscada para vapor', 'manómetro de 4" con glicerina, 0 a 300 psi', 'trampa para una línea de vapor a 10 bar', 'diferencia entre DelVal serie 50 y serie 56', 'convierte 150 psi a bar'];
+    if (REDUCED) return;
+    var i = 0, c = 0, dir = 1, wait = 0;
+    setTimeout(function tick() {
+      if (msg.value) { msg.setAttribute('placeholder', base); setTimeout(tick, 600); return; }
+      var full = 'Ej.: ' + EJ[i];
+      if (wait > 0) { wait--; }
+      else if (dir > 0) { c++; if (c >= full.length) { dir = -1; wait = 28; } }
+      else { c -= 2; if (c <= 0) { c = 0; dir = 1; i = (i + 1) % EJ.length; wait = 4; } }
+      msg.setAttribute('placeholder', c ? full.slice(0, c) : base);
+      setTimeout(tick, dir > 0 ? 55 : 22);
+    }, 2200);
+  })();
+
   // ===== Conversación =====
   function showChat() { main.classList.remove('is-empty'); main.classList.add('is-chat'); }
   function showEmpty() { main.classList.remove('is-chat'); main.classList.add('is-empty'); }
@@ -1024,7 +1165,7 @@ body::before,body::after{display:block!important}
   function addBot(text, isErr, noFb) {
     showChat();
     var row = el('div', 'msg bot' + (isErr ? ' err' : ''));
-    row.appendChild(el('div', 'avatar', 'A'));
+    row.appendChild(makeAvatar());
     var bub = el('div', 'bubble');
     renderMarkdown(text, bub);
     if (isErr) {
@@ -1094,16 +1235,18 @@ body::before,body::after{display:block!important}
   }
   var STEPS = [[0, 'Entendiendo tu consulta…'], [4000, 'Buscando en los catálogos…'], [12000, 'Armando la respuesta…'], [30000, 'Sigue trabajando, esta consulta es larga…']];
   function addTyping() {
-    var row = el('div', 'msg bot');
-    row.appendChild(el('div', 'avatar', 'A'));
+    var row = el('div', 'msg bot is-thinking');
+    row.appendChild(makeAvatar());
     var d = el('div', 'dots'); d.setAttribute('aria-label', 'Escribiendo');
     d.appendChild(el('span')); d.appendChild(el('span')); d.appendChild(el('span'));
     var box = el('div', 'typing'), step = el('span', 'step', STEPS[0][1]);
     step.setAttribute('aria-live', 'polite');
     box.appendChild(d); box.appendChild(step); row.appendChild(box);
-    var timers = STEPS.slice(1).map(function (s) { return setTimeout(function () { step.textContent = s[1]; }, s[0]); });
+    var timers = STEPS.slice(1).map(function (s) { return setTimeout(function () { swapStep(step, s[1]); }, s[0]); });
+    var secs = el('span', 'secs', ''); box.appendChild(secs); var t0 = Date.now();
+    timers.push(setInterval(function () { var n = Math.round((Date.now() - t0) / 1000); if (n >= 3) secs.textContent = n + ' s'; }, 1000));
     var origRemove = row.remove.bind(row);
-    row.remove = function () { timers.forEach(clearTimeout); origRemove(); };
+    row.remove = function () { timers.forEach(function (t) { clearTimeout(t); clearInterval(t); }); origRemove(); };
     log.appendChild(row); scrollEnd(); return row;
   }
   function setBusy(v) { busy = v; sendBtn.disabled = v; log.setAttribute('aria-busy', v ? 'true' : 'false'); }
@@ -1195,6 +1338,7 @@ body::before,body::after{display:block!important}
     if (!token) { pending = text; openLogin(''); return; }
     lastSent = text;
     var userRow = addUser(text);
+    flySend();
     msg.value = ''; autoGrow();
     setBusy(true);
     var typing = addTyping();
