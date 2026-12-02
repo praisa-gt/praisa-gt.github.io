@@ -1492,12 +1492,23 @@ html[data-theme="oscuro"] .msg.bot .bubble .concl::after{background:linear-gradi
     var ctrl = new AbortController();
     var timer = setTimeout(function () { ctrl.abort(); }, CONFIG.timeoutMs);
     try {
-      var res = await fetch(CONFIG.chatUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'sendMessage', sessionId: sessionId, chatInput: text }),
-        signal: ctrl.signal
-      });
+      var callChat = function () {
+        return fetch(CONFIG.chatUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'sendMessage', sessionId: sessionId, chatInput: text }),
+          signal: ctrl.signal
+        });
+      };
+      var res;
+      try { res = await callChat(); }
+      catch (netErr) { if (netErr && netErr.name === 'AbortError') throw netErr; res = null; }
+      if (!res || res.status >= 500) {
+        // Falla pasajera de n8n o de la red: se reintenta una vez sin molestar al usuario
+        var stp = typing.querySelector('.step'); if (stp) swapStep(stp, 'Un momento, lo intento de nuevo…');
+        await new Promise(function (ok) { setTimeout(ok, 1500); });
+        res = await callChat();
+      }
       clearTimeout(timer);
       typing.remove();
       if (res.status === 401 || res.status === 403) {
