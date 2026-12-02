@@ -753,6 +753,20 @@ html[data-theme="oscuro"] .fb-status.ok{color:#6CCB94}
 .fb-form.sent .fb-go{background:#2E8B57!important;box-shadow:none}
 @media (max-width:480px){.fb-type{min-height:64px!important;font-size:12.5px!important}.fb-form{padding:0 18px 16px!important}.fb-form::before{margin:0 -18px 16px}}
 @media (prefers-reduced-motion:reduce){.fb-badge{animation:none}}
+/* ===== Conclusiones resaltadas ===== */
+.msg.bot .bubble .concl{position:relative;margin:16px 0 4px;padding:14px 18px 12px 20px;border-radius:14px;background:linear-gradient(180deg,rgba(199,13,41,.07),rgba(199,13,41,.035));border:1px solid rgba(199,13,41,.22);overflow:hidden;animation:conclin .6s .35s cubic-bezier(.2,.8,.2,1) both}
+.msg.bot .bubble .concl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--red);transform-origin:top;animation:drawline .5s .6s cubic-bezier(.2,.8,.2,1) both}
+.msg.bot .bubble .concl::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-100%);animation:conclsheen 1.2s 1s ease-out both}
+.concl-h{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.6px;text-transform:uppercase;color:var(--accent-text)}
+.concl-h svg{flex:0 0 auto;width:22px;height:22px;padding:3px;border-radius:50%;background:var(--red);color:#fff}
+.msg.bot .bubble .concl>*:not(.concl-h){animation:none!important}
+.msg.bot .bubble .concl p,.msg.bot .bubble .concl li{color:var(--text);font-weight:500}
+.msg.bot .bubble .concl p:last-child,.msg.bot .bubble .concl ul:last-child,.msg.bot .bubble .concl ol:last-child{margin-bottom:0}
+html[data-theme="oscuro"] .msg.bot .bubble .concl{background:linear-gradient(180deg,rgba(242,112,125,.11),rgba(242,112,125,.05));border-color:rgba(242,112,125,.28)}
+html[data-theme="oscuro"] .msg.bot .bubble .concl::after{background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.08) 50%,transparent 70%)}
+@keyframes conclin{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes conclsheen{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.msg.bot .bubble .concl,.msg.bot .bubble .concl::before,.msg.bot .bubble .concl::after{animation:none!important}.msg.bot .bubble .concl::after{display:none}}
 </style>
 </head>
 <body>
@@ -854,7 +868,7 @@ html[data-theme="oscuro"] .fb-status.ok{color:#6CCB94}
       <button type="button" class="fb-type" data-v="idea" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"></path></svg><span>Tengo una idea</span></button>
     </div>
     <label class="fb-lbl" for="fbName">Tu nombre</label>
-    <input id="fbName" class="fb-text fb-name" maxlength="60" autocomplete="name" placeholder="Ej.: Gerber Agustín">
+    <input id="fbName" class="fb-text fb-name" maxlength="60" autocomplete="name" placeholder="Nombre">
     <label class="fb-lbl" for="fbText">Comentario <span id="fbCount" class="fb-count">0/800</span></label>
     <textarea id="fbText" class="fb-text" maxlength="800" placeholder="¿Qué pasó? Si algo falló, cuéntanos qué esperabas que respondiera."></textarea>
     <label class="fb-ctx"><input id="fbCtx" type="checkbox" checked><span class="fb-check" aria-hidden="true"></span><span id="fbCtxLbl">Incluir la última consulta y respuesta para entender mejor el caso</span></label>
@@ -1268,7 +1282,33 @@ html[data-theme="oscuro"] .fb-status.ok{color:#6CCB94}
     });
   }
   var renderMarkdownBase = renderMarkdown;
-  renderMarkdown = function (text, parent) { renderMarkdownBase(text, parent); try { enhanceFicha(parent); } catch (e) {} try { enhanceSources(parent); } catch (e) {} };
+  var CONCL_RE = /^\s*(conclusi[oó]n(es)?|en conclusi[oó]n|en resumen|resumen|recomendaci[oó]n( final)?|mi recomendaci[oó]n|a tomar en cuenta|para tomar en cuenta|tomar en cuenta|importante|lo m[aá]s importante|ojo|nota importante)\b\s*:?\s*/i;
+  function enhanceConclusion(root) {
+    var kids = Array.prototype.slice.call(root.children);
+    for (var i = 0; i < kids.length; i++) {
+      var n = kids[i], txt = (n.textContent || '').trim(), box = null, label = '';
+      if (n.classList && n.classList.contains('h') && CONCL_RE.test(txt) && txt.length < 60) {
+        label = txt.replace(/:\s*$/, '');
+        box = el('div', 'concl'); root.insertBefore(box, n); n.remove();
+        var j = i + 1;
+        while (j < kids.length && !(kids[j].classList && (kids[j].classList.contains('h') || kids[j].classList.contains('src-label') || kids[j].classList.contains('src-grid')))) { box.appendChild(kids[j]); j++; }
+        i = j - 1;
+      } else if (n.tagName === 'P' && n.firstChild && n.firstChild.tagName === 'STRONG' && CONCL_RE.test(n.firstChild.textContent) && n.firstChild.textContent.length < 40) {
+        label = n.firstChild.textContent.replace(/:\s*$/, '').trim();
+        n.removeChild(n.firstChild);
+        if (n.firstChild && n.firstChild.nodeType === 3) n.firstChild.nodeValue = n.firstChild.nodeValue.replace(/^\s*:?\s*/, '').replace(/^./, function (c) { return c.toUpperCase(); });
+        box = el('div', 'concl'); root.insertBefore(box, n); box.appendChild(n);
+      }
+      if (box) {
+        var head = el('div', 'concl-h');
+        head.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>';
+        head.appendChild(el('span', null, label));
+        box.insertBefore(head, box.firstChild);
+        if (!box.querySelector(':scope > :not(.concl-h)')) box.remove();
+      }
+    }
+  }
+  renderMarkdown = function (text, parent) { renderMarkdownBase(text, parent); try { enhanceFicha(parent); } catch (e) {} try { enhanceSources(parent); } catch (e) {} try { enhanceConclusion(parent); } catch (e) {} };
   function addBot(text, isErr, noFb) {
     showChat();
     var row = el('div', 'msg bot' + (isErr ? ' err' : ''));
