@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="es" data-theme="oscuro">
+<html lang="es" data-theme="claro">
 <head>
 <meta charset="utf-8">
-<script>try{var t=localStorage.getItem('praisa_ia_theme');if(t!=='claro'&&t!=='oscuro')t=(window.matchMedia&&!matchMedia('(prefers-color-scheme: dark)').matches)?'claro':'oscuro';document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var t=localStorage.getItem('praisa_ia_theme');if(t!=='claro'&&t!=='oscuro')t='claro';document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Alfa · Praisa</title>
@@ -1066,11 +1066,10 @@ html[data-theme="oscuro"] .msg.bot .bubble .concl::after{background:linear-gradi
     var tl = t === 'oscuro' ? 'Cambiar a tema blanco' : 'Cambiar a tema oscuro';
     $('themeBtn').setAttribute('aria-label', tl); $('themeBtn').title = tl;
   }
-  var theme = 'oscuro';
+  var theme = 'claro';
   try {
     var saved = localStorage.getItem(THEME_KEY);
     if (saved === 'claro' || saved === 'oscuro') theme = saved;
-    else if (window.matchMedia && !matchMedia('(prefers-color-scheme: dark)').matches) theme = 'claro';
   } catch (e) {}
   applyTheme(theme);
   $('themeBtn').addEventListener('click', function () {
