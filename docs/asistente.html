@@ -501,28 +501,111 @@ body::before,body::after{display:block!important}
 .src-tx b{font-size:13.5px;font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .src-tx small{font-size:12px;color:var(--muted)}
 .src-go{font-size:12px;color:var(--red);font-weight:600;white-space:nowrap}
+/* ===== Barra superior v6: marca ordenada, botones compactos, menú en celular ===== */
+.topbar{flex-wrap:nowrap!important;gap:12px!important;padding:10px 24px!important;min-height:68px!important;overflow:visible!important}
+:root{--tb:68px}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.brand-sep{width:1px;height:30px;background:rgba(255,255,255,.35)}
+.product{display:flex!important;flex-direction:column;line-height:1!important;min-width:0}
+.product-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px;letter-spacing:.4px}
+.product-sub{font-family:'Barlow',sans-serif;font-size:13px;font-weight:500;opacity:.85;margin-top:3px;letter-spacing:.2px;white-space:nowrap}
+.top-actions{flex-wrap:nowrap!important;align-items:center;gap:8px!important}
+.pill-ghost{min-height:40px!important;padding:8px 16px!important;font-size:14.5px!important;cursor:pointer;transition:background .18s,transform .18s}
+.pill-ghost:active{transform:translateY(0) scale(.96)}
+.tb-round{width:40px;height:40px;padding:0!important;justify-content:center;border-radius:50%!important}
+.tb-icon{display:none;flex:0 0 auto;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;align-items:center;justify-content:center;cursor:pointer}
+.tb-icon:hover{background:rgba(255,255,255,.26)}
+.tb-icon:focus-visible{outline-color:#fff}
+.tb-new{display:none!important}
+#fbBtn{background:#fff!important;color:var(--red)!important;font-weight:700!important}
+#fbBtn:hover{background:#FFE9EC!important}
+#fbBtn:focus-visible{outline-color:#fff!important}
+#fbBtn[hidden],#logoutBtn[hidden]{display:none!important}
+.help-pop{position:fixed;top:calc(var(--tb) + 8px);right:24px;z-index:60;width:min(380px,calc(100vw - 32px));background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:18px 20px 16px;box-shadow:0 20px 50px -20px rgba(0,0,0,.45);animation:helpin .18s ease-out both}
+.help-pop[hidden]{display:none}
+@keyframes helpin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.help-h{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;margin-bottom:8px}
+.help-pop ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px;font-size:14.5px;line-height:1.4;color:var(--muted)}
+.help-pop li::marker{color:var(--red)}
+.help-pop b{color:var(--text);font-weight:600}
+.help-close{margin-top:14px;float:right;background:var(--red);color:#fff;border:0;border-radius:999px;padding:8px 18px;font-weight:600;min-height:38px;cursor:pointer}
+.side-scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);animation:helpin .2s ease-out both}
+.side-scrim[hidden]{display:none}
+@media (max-width:1000px){.product-sub{display:none}}
+@media (max-width:820px){
+  .topbar{padding:8px 12px!important;min-height:60px!important;gap:8px!important}
+  :root{--tb:60px}
+  .tb-icon{display:flex}
+  .brand{gap:10px}
+  .brand-sep{height:24px}
+  .wordmark{font-size:20px!important;padding:4px 10px!important}
+  .product-name{font-size:22px}
+  .tb-new{display:flex!important}
+  .tb-lbl{display:none}
+  #fbBtn,.tb-new{width:40px;height:40px;padding:0!important;justify-content:center;border-radius:50%!important}
+  #logoutBtn{padding:8px 12px!important}
+  .help-pop{right:12px;left:12px;width:auto}
+  /* La barra lateral pasa a ser un panel deslizable con el historial completo */
+  .side{position:fixed!important;top:0;left:0;bottom:0;z-index:50;width:min(320px,86vw);max-width:none!important;flex-direction:column!important;align-items:stretch!important;overflow-y:auto!important;overflow-x:hidden!important;padding:20px 16px!important;gap:18px!important;border-right:1px solid var(--line)!important;border-bottom:0!important;transform:translateX(-105%);transition:transform .25s cubic-bezier(.2,.7,.2,1);box-shadow:none}
+  .side.open{transform:none;box-shadow:20px 0 50px -20px rgba(0,0,0,.5)}
+  .side .side-label{display:block}
+  .side .side-toggle{display:flex}
+  .side .atajos{flex-direction:column!important;gap:2px!important}
+  .side .atajo{width:100%!important;border:0!important;border-radius:12px!important;white-space:normal!important;min-height:48px}
+  .side .atajo .hint{display:block}
+  .side .new-btn{width:100%!important}
+  .side .hist-box{display:flex}
+  .side .hist-box[hidden]{display:none}
+  .side .hist-del{opacity:1}
+}
+@media (max-width:420px){.brand-sep,.product{display:none!important}}
+@media (prefers-reduced-motion:reduce){.side{transition:none}.help-pop,.side-scrim{animation:none}}
 </style>
 </head>
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="wordmark">Praisa</div>
-    <div class="product">Alfa · Asistente técnico</div>
+    <button id="menuBtn" class="tb-icon tb-menu" type="button" aria-label="Abrir menú e historial" aria-expanded="false" aria-controls="side">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </button>
+    <div class="brand">
+      <div class="wordmark">Praisa</div>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <div class="product"><span class="product-name">Alfa</span><span class="product-sub">Asistente técnico</span></div>
+    </div>
     <div class="top-actions">
-      <button id="themeBtn" class="pill-ghost" type="button">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="themeIcon" d=""></path></svg>
-        <span id="themeLabel"></span>
+      <button id="topNewBtn" class="pill-ghost tb-new" type="button" aria-label="Nueva conversación" title="Nueva conversación">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span class="tb-lbl">Nueva</span>
       </button>
-      <button id="fbBtn" class="pill-ghost" type="button" hidden>
+      <button id="helpBtn" class="pill-ghost tb-round" type="button" aria-label="Cómo usar Alfa" title="Cómo usar Alfa" aria-expanded="false" aria-controls="helpPop">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.2a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.2-2.5 3.8M12 17.2v.1"></path></svg>
+      </button>
+      <button id="themeBtn" class="pill-ghost tb-round" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="themeIcon" d=""></path></svg>
+        <span id="themeLabel" class="sr-only"></span>
+      </button>
+      <button id="fbBtn" class="pill-ghost" type="button" hidden title="Enviar comentarios">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>
-        <span>Comentarios</span>
+        <span class="tb-lbl">Comentarios</span>
       </button>
       <button id="logoutBtn" class="pill-ghost" type="button" hidden>Salir</button>
     </div>
   </header>
+  <div id="helpPop" class="help-pop" role="dialog" aria-label="Cómo usar Alfa" hidden>
+    <div class="help-h">Cómo sacarle provecho a Alfa</div>
+    <ul>
+      <li>Pregunta con <b>marca, serie o modelo</b> cuando los tengas: la respuesta sale más precisa.</li>
+      <li>Da los datos del servicio: <b>presión, temperatura, fluido y caudal</b>.</li>
+      <li>Usa los atajos de <b>Qué puedo hacer</b> para fichas técnicas, elegir o comparar.</li>
+      <li>Revisa el <b>catálogo PDF</b> que Alfa cita antes de pasar un dato al cliente.</li>
+      <li>¿Algo salió mal o tienes una idea? Escríbelo en <b>Comentarios</b>.</li>
+    </ul>
+    <button id="helpClose" class="help-close" type="button">Entendido</button>
+  </div>
+  <div id="sideScrim" class="side-scrim" hidden></div>
 
   <div class="shell">
-    <aside class="side">
+    <aside class="side" id="side">
       <button id="newBtn" class="new-btn" type="button">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
         <span>Nueva conversación</span>
@@ -763,6 +846,8 @@ body::before,body::after{display:block!important}
     document.documentElement.setAttribute('data-theme', t);
     $('themeLabel').textContent = t === 'oscuro' ? 'Tema blanco' : 'Tema oscuro';
     $('themeIcon').setAttribute('d', t === 'oscuro' ? ICON_SUN : ICON_MOON);
+    var tl = t === 'oscuro' ? 'Cambiar a tema blanco' : 'Cambiar a tema oscuro';
+    $('themeBtn').setAttribute('aria-label', tl); $('themeBtn').title = tl;
   }
   var theme = 'oscuro';
   try {
@@ -1155,6 +1240,35 @@ body::before,body::after{display:block!important}
   });
   $('composer').addEventListener('submit', function (e) { e.preventDefault(); send(msg.value); });
   $('newBtn').addEventListener('click', resetChat);
+
+  // ===== Barra superior v6 =====
+  var side = $('side'), scrim = $('sideScrim'), menuBtn = $('menuBtn');
+  var mqMobile = window.matchMedia('(max-width:820px)');
+  function setDrawer(open) {
+    side.classList.toggle('open', open); scrim.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { var f = side.querySelector('button'); if (f) f.focus(); } else if (mqMobile.matches) { menuBtn.focus(); }
+  }
+  menuBtn.addEventListener('click', function () { setDrawer(!side.classList.contains('open')); });
+  scrim.addEventListener('click', function () { setDrawer(false); });
+  side.addEventListener('click', function (e) {
+    if (!mqMobile.matches || !side.classList.contains('open')) return;
+    var b = e.target.closest('button');
+    if (!b || b.closest('.hist-del') || b.id === 'histClear' || b.id === 'atajosToggle') return;
+    setTimeout(function () { setDrawer(false); }, 120);
+  });
+  (mqMobile.addEventListener ? mqMobile.addEventListener.bind(mqMobile, 'change') : mqMobile.addListener.bind(mqMobile))(function () { if (!mqMobile.matches) setDrawer(false); });
+  $('topNewBtn').addEventListener('click', resetChat);
+  var helpPop = $('helpPop'), helpBtn = $('helpBtn');
+  function setHelp(open) { helpPop.hidden = !open; helpBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) $('helpClose').focus(); }
+  helpBtn.addEventListener('click', function (e) { e.stopPropagation(); setHelp(helpPop.hidden); });
+  $('helpClose').addEventListener('click', function () { setHelp(false); helpBtn.focus(); });
+  document.addEventListener('click', function (e) { if (!helpPop.hidden && !helpPop.contains(e.target)) setHelp(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!helpPop.hidden) { setHelp(false); helpBtn.focus(); }
+    else if (side.classList.contains('open')) setDrawer(false);
+  });
 
   // ===== Acceso =====
   function openLogin(err) {
