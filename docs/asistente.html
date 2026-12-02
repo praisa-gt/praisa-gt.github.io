@@ -560,6 +560,15 @@ body::before,body::after{display:block!important}
 }
 @media (max-width:420px){.brand-sep,.product{display:none!important}}
 @media (prefers-reduced-motion:reduce){.side{transition:none}.help-pop,.side-scrim{animation:none}}
+/* ===== Logo oficial de Praisa en la barra ===== */
+.wordmark-logo{display:flex!important;align-items:center;padding:5px 12px!important;border-radius:10px!important;text-decoration:none;flex:0 1 auto;min-width:0}
+.wordmark-logo img{display:block;height:40px;width:auto;max-width:100%}
+.wordmark-logo .wordmark-txt{display:none}
+.wordmark-logo.no-img img{display:none}
+.wordmark-logo.no-img .wordmark-txt{display:inline}
+.wordmark-logo:focus-visible{outline:3px solid #fff!important;outline-offset:2px}
+.brand{flex:0 1 auto;min-width:0}
+@media (max-width:820px){.wordmark-logo{padding:4px 8px!important}.wordmark-logo img{height:30px}}
 </style>
 </head>
 <body>
@@ -569,7 +578,10 @@ body::before,body::after{display:block!important}
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
     </button>
     <div class="brand">
-      <div class="wordmark">Praisa</div>
+      <a class="wordmark wordmark-logo" href="https://www.praisa.com" target="_blank" rel="noopener" title="Ir a praisa.com">
+        <img src="https://static.wixstatic.com/media/48c105_e7aab7c7bb1d4cb79b7b41edfd24f506~mv2.png/v1/fill/w_512,h_143,al_c,q_90,enc_auto/logo-praisa.png" alt="Praisa · Proveedores y Asesores Industriales, S.A." width="512" height="143" onerror="this.parentNode.classList.add('no-img')">
+        <span class="wordmark-txt">Praisa</span>
+      </a>
       <span class="brand-sep" aria-hidden="true"></span>
       <div class="product"><span class="product-name">Alfa</span><span class="product-sub">Asistente técnico</span></div>
     </div>
