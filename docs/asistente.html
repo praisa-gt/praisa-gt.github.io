@@ -767,6 +767,40 @@ html[data-theme="oscuro"] .msg.bot .bubble .concl::after{background:linear-gradi
 @keyframes conclin{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes conclsheen{to{transform:translateX(100%)}}
 @media (prefers-reduced-motion:reduce){.msg.bot .bubble .concl,.msg.bot .bubble .concl::before,.msg.bot .bubble .concl::after{animation:none!important}.msg.bot .bubble .concl::after{display:none}}
+/* ===== v9: sugerencias visibles, aviso, marcas, historial por fecha, oscuro más suave ===== */
+.chip{display:inline-flex!important;align-items:center;gap:8px;border:1px solid var(--line)!important;background:var(--surface)!important;color:var(--text)!important;font-weight:500!important;box-shadow:0 2px 8px -6px rgba(0,0,0,.25)!important}
+.chip svg{color:var(--red);flex:0 0 auto}
+.chip:hover{border-color:var(--red)!important;background:var(--surface)!important;box-shadow:0 8px 18px -12px rgba(199,13,41,.45)!important}
+html[data-theme="oscuro"] .chip{background:#34322E!important;color:#ECE9E4!important;border-color:#47443E!important}
+html[data-theme="oscuro"] .chip svg{color:#F2707D}
+html[data-theme="oscuro"] .chip:hover{border-color:#F2707D!important;background:#3A3833!important}
+.disclaimer{margin:8px 0 0;text-align:center;font-size:12.5px;color:var(--muted);opacity:.85;line-height:1.4}
+.main.is-chat .disclaimer{margin-top:6px;font-size:12px}
+.brands{display:none;max-width:640px;margin:18px auto 0;text-align:center;font-size:13.5px;line-height:1.6;color:var(--muted);animation:rise .6s 1s both}
+.brands b{color:var(--text);font-weight:600}
+.main.is-empty .brands{display:block}
+.hist-head{display:flex;align-items:center;justify-content:space-between;padding-right:6px}
+.hist-head .side-label{padding-bottom:6px}
+.hist-clear{display:inline-flex!important;align-items:center;justify-content:center;width:30px;height:30px;padding:0!important;margin:0 0 4px!important;border:0!important;border-radius:8px;background:transparent!important;color:var(--muted)!important;text-decoration:none!important;cursor:pointer;transition:background .15s,color .15s}
+.hist-clear:hover{background:rgba(199,13,41,.09)!important;color:var(--red)!important}
+.hist-clear[hidden]{display:none!important}
+.hist-clear.sure{width:auto;padding:0 10px!important;font-size:12px;font-weight:600;background:rgba(199,13,41,.1)!important;color:var(--red)!important}
+html[data-theme="oscuro"] .hist-clear.sure{color:#F2707D!important}
+.hist-group{padding:10px 12px 4px;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.3px}
+.hist-group:first-child{padding-top:2px}
+/* Oscuro más suave: gris carbón en vez de casi negro, y barra roja menos encendida */
+html[data-theme="oscuro"]{--page:#262522;--bg:#262522;--side:#2C2B27;--surface:#302F2B;--surface2:#383632;--line:#45423D;--text:#EFECE7;--muted:#B0AAA1}
+html[data-theme="oscuro"] body{background:#262522}
+html[data-theme="oscuro"] .side{background:#2C2B27!important;border-right-color:#38362F!important}
+html[data-theme="oscuro"] .composer{background:#302F2B!important;border-color:#4A4741!important}
+html[data-theme="oscuro"] .msg.user .bubble{background:#3D3B36!important}
+html[data-theme="oscuro"] .msg.bot .bwrap .bubble{background:#2E2D29!important;border-color:#403E38!important}
+html[data-theme="oscuro"] .new-btn{background:#32312C!important;border-color:#45423D!important}
+html[data-theme="oscuro"] .hist-row:hover,html[data-theme="oscuro"] .hist-row.on,html[data-theme="oscuro"] .atajo:hover{background:#35332F}
+html[data-theme="oscuro"] .avatar,html[data-theme="oscuro"] .src-card{background:#32312C!important}
+html[data-theme="oscuro"] .g-face{fill:#2E2D29;stroke:#4A4741}
+html[data-theme="oscuro"] .topbar{background:linear-gradient(180deg,#B3122B 0%,#9A0F24 55%,#860D1F 100%)!important;box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 8px 22px -14px rgba(0,0,0,.6)!important}
+html[data-theme="oscuro"] .topbar::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.1),transparent)!important}
 </style>
 </head>
 <body>
@@ -825,9 +859,8 @@ html[data-theme="oscuro"] .msg.bot .bubble .concl::after{background:linear-gradi
         <div id="atajos" class="atajos"></div>
       </div>
       <div id="histBox" class="hist-box" hidden>
-        <div class="side-label">Historial</div>
+        <div class="hist-head"><div class="side-label">Historial</div><button id="histClear" class="hist-clear" type="button" title="Borrar todo el historial" aria-label="Borrar todo el historial"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"></path></svg></button></div>
         <div id="hist" class="hist"></div>
-        <button id="histClear" class="hist-clear" type="button">Borrar historial</button>
       </div>
     </aside>
 
@@ -846,8 +879,10 @@ html[data-theme="oscuro"] .msg.bot .bubble .concl::after{background:linear-gradi
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
           </button>
         </form>
+        <p class="disclaimer">Alfa puede equivocarse. Verifica los datos en el catálogo antes de enviarlos a un cliente.</p>
       </div>
       <div class="chips" id="chips"></div>
+      <p class="brands" id="brands">Consulta catálogos de marcas como <b>DelVal</b>, <b>Armstrong</b>, <b>Ashcroft</b>, <b>Forbes Marshall</b>, <b>Spence</b>, <b>Kunkle</b>, <b>Bray</b>, <b>Metraflex</b> y más.</p>
     </main>
   </div>
 </div>
@@ -1109,7 +1144,10 @@ html[data-theme="oscuro"] .msg.bot .bubble .concl::after{background:linear-gradi
     $('atajosToggle').setAttribute('aria-expanded', c ? 'false' : 'true');
   });
   CHIPS.forEach(function (c) {
-    var b = el('button', 'chip', c[0]); b.type = 'button'; b.title = c[1];
+    var b = el('button', 'chip'); b.type = 'button'; b.title = c[1];
+    var CHIP_IC = { 'Comparar dos series': 'M8 4v16M16 4v16M4 8h4M16 16h4', 'Elegir una trampa': 'M20 6L9 17l-5-5', 'Ficha para un cliente': 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4' };
+    b.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (CHIP_IC[c[0]] || 'M12 5v14M5 12h14') + '"></path></svg>';
+    b.appendChild(el('span', null, c[0]));
     b.addEventListener('click', function () { send(c[1]); });
     $('chips').appendChild(b);
   });
@@ -1426,6 +1464,17 @@ html[data-theme="oscuro"] .msg.bot .bubble .concl::after{background:linear-gradi
     histSave(list.slice(0, MAX_CONV));
     renderHist();
   }
+  function histGroup(ts) {
+    var d = new Date(ts), n = new Date();
+    var day = function (x) { return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); };
+    var diff = Math.round((day(n) - day(d)) / 86400000);
+    if (isNaN(diff)) return 'Anteriores';
+    if (diff <= 0) return 'Hoy';
+    if (diff === 1) return 'Ayer';
+    if (diff < 7) return 'Esta semana';
+    if (diff < 31) return 'Este mes';
+    return 'Anteriores';
+  }
   function histDate(ts) {
     var d = new Date(ts), n = new Date(), pad = function (x) { return String(x).padStart(2, '0'); };
     var day = function (x) { return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); };
@@ -1441,7 +1490,10 @@ html[data-theme="oscuro"] .msg.bot .bubble .concl::after{background:linear-gradi
     var list = histLoad();
     $('histClear').hidden = !list.length;
     if (!list.length) { host.appendChild(el('div', 'hist-empty', 'Aquí aparecerán tus conversaciones.')); return; }
+    var lastGroup = '';
     list.forEach(function (c, idx) {
+      var g = histGroup(c.ts);
+      if (g !== lastGroup) { host.appendChild(el('div', 'hist-group', g)); lastGroup = g; }
       var row = el('div', 'hist-row' + (c.id === sessionId ? ' on' : ''));
       row.style.animationDelay = Math.min(idx, 8) * 0.04 + 's';
       var b = el('button', 'hist-item'); b.type = 'button'; b.title = c.title;
@@ -1465,14 +1517,15 @@ html[data-theme="oscuro"] .msg.bot .bubble .concl::after{background:linear-gradi
     if (id === sessionId) resetChat(); else renderHist();
   }
   var clearTimer = 0;
+  var HIST_CLEAR_ICON = $('histClear').innerHTML;
   $('histClear').addEventListener('click', function () {
     var b = this;
     if (!b.classList.contains('sure')) {
-      b.classList.add('sure'); b.textContent = '¿Seguro? Toca otra vez';
-      clearTimer = setTimeout(function () { b.classList.remove('sure'); b.textContent = 'Borrar historial'; }, 3500);
+      b.classList.add('sure'); b.textContent = '¿Borrar todo?';
+      clearTimer = setTimeout(function () { b.classList.remove('sure'); b.innerHTML = HIST_CLEAR_ICON; }, 3500);
       return;
     }
-    clearTimeout(clearTimer); b.classList.remove('sure'); b.textContent = 'Borrar historial';
+    clearTimeout(clearTimer); b.classList.remove('sure'); b.innerHTML = HIST_CLEAR_ICON;
     try { localStorage.removeItem(HIST_KEY); } catch (e) {}
     resetChat();
   });
