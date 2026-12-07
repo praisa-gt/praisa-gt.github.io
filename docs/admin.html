@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Ivo · Administración</title>
+<title>Alfa · Administración</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C70D29'/%3E%3Ctext x='16' y='23' font-size='20' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
@@ -462,7 +462,7 @@ body::before,body::after{display:block!important}
 <div class="app">
   <header class="topbar">
     <div class="wordmark">Praisa</div>
-    <div class="product">Ivo · Administración</div>
+    <div class="product">Alfa · Administración</div>
     <div class="top-actions">
       <button id="themeBtn" class="pill-ghost" type="button">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="themeIcon" d=""></path></svg>
@@ -496,13 +496,13 @@ body::before,body::after{display:block!important}
     <main id="main" class="main is-empty">
       <div class="hero" id="hero">
         <h1><span class="hello">Hola</span><svg class="spark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9AA7"/><stop offset="1" stop-color="#E8384F"/></linearGradient></defs><path class="s1" fill="url(#sg)" d="M26 4c2 14 8 20 22 22-14 2-20 8-22 22-2-14-8-20-22-22 14-2 20-8 22-22z"/><path class="s2" fill="url(#sg)" d="M50 34c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11z"/><path class="s3" fill="url(#sg)" d="M52 2c.7 4 2 5.3 6 6-4 .7-5.3 2-6 6-.7-4-2-5.3-6-6 4-.7 5.3-2 6-6z"/></svg></h1>
-        <p>Soy Ivo, el asistente técnico de Praisa. ¿Qué necesitas consultar?</p>
+        <p>Soy Alfa, el asistente de administración de Praisa. Consulto el CAF: clientes, compras, facturas y existencias.</p>
       </div>
       <div class="log" id="log" role="log" aria-live="polite" aria-label="Conversación"></div>
       <div class="composer-wrap">
         <form id="composer" class="composer" autocomplete="off">
           <label class="sr-only" for="msg">Escribe tu consulta</label>
-          <textarea id="msg" rows="1" placeholder="Pregunta por un producto, cliente o cotización"></textarea>
+          <textarea id="msg" rows="1" placeholder="Pregunta por un cliente, sus compras o un producto"></textarea>
           <button type="submit" id="sendBtn" class="send" aria-label="Enviar consulta">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
           </button>
@@ -535,7 +535,7 @@ body::before,body::after{display:block!important}
 
 <dialog id="login" aria-labelledby="loginTitle">
   <form id="loginForm" class="login-form">
-    <h2 id="loginTitle">Entrar a Ivo</h2>
+    <h2 id="loginTitle">Entrar a Alfa · Administración</h2>
     <p>Escribe el usuario y la clave del asistente. Se guardan solo mientras esta pestaña esté abierta.</p>
     <label class="field">Usuario
       <input id="loginUser" name="usuario" type="text" autocomplete="username" required>
@@ -733,11 +733,11 @@ body::before,body::after{display:block!important}
     { label: 'Consultar un producto', hint: 'Información del producto [código]', icon: 'M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8' },
     { label: 'Existencia por código', hint: '¿Cuántas unidades hay de [código]?', icon: 'M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5' },
     { label: 'Historial de un cliente', hint: 'Historial del cliente [nombre o cuenta]', icon: 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2' },
-    { label: 'Cotizar', hint: 'Cotiza [código] para [cliente]', icon: 'M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8zM14 3v5h5M9 13h6M9 17h6' },
-    { label: 'Sin movimiento', hint: 'Productos sin movimiento', icon: 'M3 7l6 6 4-4 8 8M21 12v5h-5' },
-    { label: 'Consulta técnica', hint: 'Válvula de bola de 2 pulgadas roscada para vapor', icon: 'M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5' }
+    { label: 'Compras de un cliente', hint: '¿Qué compró [cliente] en [mes y año]?', icon: 'M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8zM14 3v5h5M9 13h6M9 17h6' },
+    { label: 'Detalle de una factura', hint: 'Detalle de la factura [número]', icon: 'M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5' },
+    { label: 'Reporte de 12 meses', hint: 'Reporte corto de compras de [cliente] en los últimos 12 meses', icon: 'M3 7l6 6 4-4 8 8M21 12v5h-5' }
   ];
-  var CHIPS = [['Productos sin movimiento', 'Productos sin movimiento'], ['Comparar dos series', 'Diferencia entre una válvula de mariposa DelVal serie 50 y una serie 56'], ['Trampas en existencia', 'Trampas termodinámicas en existencia']];
+  var CHIPS = [['Reporte de un cliente', 'Reporte corto de compras de Ingenio Magdalena en los últimos 12 meses'], ['Compras del mes', '¿Qué compró Ingenio Magdalena el mes pasado?'], ['Existencia de un código', '¿Cuántas unidades hay del código [código]?']];
 
   ATAJOS.forEach(function (a) {
     var b = el('button', 'atajo'); b.type = 'button';
