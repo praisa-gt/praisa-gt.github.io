@@ -15,8 +15,6 @@ body{margin:0;background:#f4f4f4;font-family:Arial,Helvetica,sans-serif;color:va
 .logo{width:170px;display:block;margin-bottom:18px}
 h1{font-size:26px;margin:0 0 6px}
 .sub{color:var(--mut);margin:0 0 18px;line-height:1.5}
-.promo{background:var(--soft);border:1px solid #f3c7c9;border-radius:8px;padding:12px 14px;margin-bottom:22px;line-height:1.45}
-.promo b{color:var(--red)}
 label{display:block;font-weight:bold;font-size:14px;margin:14px 0 6px}
 label em{color:var(--red);font-style:normal}
 label small{font-weight:normal;color:var(--mut)}
@@ -33,9 +31,6 @@ button:disabled{opacity:.6;cursor:wait}
 .legal{color:#888;font-size:12px;margin-top:16px;line-height:1.5}
 #ok{display:none;text-align:center}
 .check{width:64px;height:64px;border-radius:50%;background:#e8f5e9;color:#2e7d32;font-size:36px;line-height:64px;margin:6px auto 12px}
-.code.off{color:#999;border-color:#bbb;text-decoration:line-through}
-.check.off{background:#f3f3f3;color:#777}
-.code{display:inline-block;border:2px dashed var(--red);color:var(--red);font-weight:bold;font-size:30px;letter-spacing:4px;padding:12px 26px;border-radius:8px;margin:12px 0 16px}
 #ok p{line-height:1.6;color:#444}
 .contact{font-size:14px;color:var(--mut);margin-top:18px;line-height:1.8}
 .contact a{color:var(--red);text-decoration:none}
@@ -47,8 +42,7 @@ button:disabled{opacity:.6;cursor:wait}
 
   <form id="form" novalidate>
     <h1>Actualice sus datos</h1>
-    <p class="sub">Toma solo un minuto. Al enviarlo recibirá su código de descuento.</p>
-    <div class="promo">🎁 <b>10% de descuento</b> en su primera compra · promoción por tiempo limitado</div>
+    <p class="sub">Toma solo un minuto. Con sus datos actualizados le atendemos mejor.</p>
 
     <div class="row">
       <div><label for="nombre">Nombre <em>*</em></label><input id="nombre" name="nombre" autocomplete="given-name" required></div>
@@ -63,9 +57,9 @@ button:disabled{opacity:.6;cursor:wait}
     <label for="necesidad">¿Tiene alguna necesidad o proyecto próximo?</label><textarea id="necesidad" name="necesidad"></textarea>
     <div class="trap" aria-hidden="true"><label>Sitio web<input name="sitio_web" tabindex="-1" autocomplete="off"></label></div>
 
-    <label class="chk"><input type="checkbox" id="acepta" name="acepta"> <span>Acepto recibir información y promociones de Praisa <em style="color:var(--red)">*</em></span></label>
+    <label class="chk"><input type="checkbox" id="acepta" name="acepta"> <span>Acepto recibir información de Praisa <em style="color:var(--red)">*</em></span></label>
 
-    <button type="submit" id="btn">Enviar y obtener mi descuento</button>
+    <button type="submit" id="btn">Enviar mis datos</button>
     <div class="err" id="err" aria-live="polite"></div>
     <p class="legal">Sus datos se usan únicamente para atenderle y enviarle información de Praisa. Puede darse de baja cuando lo desee.</p>
   </form>
@@ -73,12 +67,8 @@ button:disabled{opacity:.6;cursor:wait}
   <section id="ok" aria-live="polite">
     <div class="check" id="okIcono">✓</div>
     <h1>¡Gracias, <span id="okNombre"></span>!</h1>
-    <p id="okTexto">Sus datos fueron actualizados.<br>Su código de descuento es:</p>
-    <div class="code" id="okCodigo"></div>
-    <p id="okUso"><b>¿Cómo usarlo?</b> Menciónelo al solicitar su cotización.<br>
-      10% de descuento, válido únicamente en su primera compra.<br>
-      Vigente hasta el <b id="okVence"></b>.</p>
-    <p style="font-size:14px" id="okTip">Le recomendamos tomar una captura de pantalla de este código.</p>
+    <p id="okTexto">Sus datos fueron actualizados.<br>Muchas gracias por ayudarnos a mantener su información al día.</p>
+    <p style="font-size:14px">Si tiene alguna consulta o desea cotizar, con gusto le atendemos.</p>
     <div class="contact">📞 <a href="tel:+50223878000">+502 2387 8000</a> · ✉️ <a href="mailto:ventas@praisa.com">ventas@praisa.com</a><br>🌐 <a href="https://www.praisa.com">www.praisa.com</a></div>
   </section>
 </main>
@@ -90,14 +80,9 @@ const btn = document.getElementById('btn');
 const err = document.getElementById('err');
 const params = new URLSearchParams(location.search);
 const origen = params.get('o') || 'directo';
-// Enlace de actualización (?t=actualizar): sin promoción, solo para que los clientes actuales actualicen sus datos.
-const modo = params.get('t') === 'actualizar' ? 'actualizar' : 'promo';
-const TXT_BOTON = modo === 'actualizar' ? 'Enviar mis datos' : 'Enviar y obtener mi descuento';
-if (modo === 'actualizar') {
-  document.querySelector('.promo').style.display = 'none';
-  document.querySelector('.sub').textContent = 'Toma solo un minuto. Con sus datos actualizados le atendemos mejor.';
-  btn.textContent = TXT_BOTON;
-}
+// Formulario solo para actualizar datos: no da descuentos, códigos ni participa en sorteos.
+const modo = 'actualizar';
+const TXT_BOTON = 'Enviar mis datos';
 const NOMBRES = { nombre:'nombre', apellido:'apellido', empresa:'empresa', nit:'NIT de la empresa (use el NIT de la empresa, no CF)', direccion:'dirección / ciudad', puesto:'puesto', correo:'correo', 'teléfono':'teléfono', 'aceptación':'aceptar recibir información' };
 
 function nitValido(v) {
@@ -136,35 +121,7 @@ form.addEventListener('submit', async e => {
       return;
     }
     document.getElementById('okNombre').textContent = data.nombre || f.nombre;
-    if (data.sinDescuento) {
-      document.getElementById('okTexto').innerHTML = (data.revision ? 'Recibimos sus datos.<br>Un asesor de Praisa los revisará y se comunicará con usted.' : 'Sus datos fueron actualizados.<br>Su vendedor de Praisa los confirmará con usted.');
-      document.getElementById('okCodigo').style.display = 'none';
-      document.getElementById('okUso').style.display = 'none';
-      document.getElementById('okTip').textContent = 'Si tiene alguna consulta o desea cotizar, con gusto le atendemos.';
-      form.style.display = 'none';
-      document.getElementById('ok').style.display = 'block';
-      window.scrollTo(0, 0);
-      return;
-    }
-    document.getElementById('okCodigo').textContent = data.codigo;
-    document.getElementById('okVence').textContent = data.vence || '';
-    const txt = document.getElementById('okTexto');
-    const apagar = () => {
-      document.getElementById('okCodigo').classList.add('off');
-      document.getElementById('okIcono').classList.add('off');
-      document.getElementById('okIcono').textContent = 'i';
-      document.getElementById('okUso').style.display = 'none';
-      document.getElementById('okTip').textContent = 'Si tiene alguna consulta o desea cotizar, con gusto le atendemos.';
-    };
-    if (data.usado) {
-      txt.innerHTML = 'Usted ya se había registrado y su código de descuento ya fue utilizado' + (data.fechaUso ? ' el <b>' + data.fechaUso + '</b>' : '') + '.<br>El descuento aplica únicamente en la primera compra.';
-      apagar();
-    } else if (data.vencido) {
-      txt.innerHTML = 'Usted ya se había registrado, pero su código de descuento venció' + (data.vence ? ' el <b>' + data.vence + '</b>' : '') + '.';
-      apagar();
-    } else if (data.yaRegistrado) {
-      txt.innerHTML = 'Usted ya se había registrado.<br>Este es su código de descuento:';
-    }
+    if (data.revision) document.getElementById('okTexto').innerHTML = 'Recibimos sus datos.<br>Un asesor de Praisa los revisará y se comunicará con usted.';
     form.style.display = 'none';
     document.getElementById('ok').style.display = 'block';
     window.scrollTo(0, 0);
